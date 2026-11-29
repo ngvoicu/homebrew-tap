@@ -1,5 +1,5 @@
 class Provimux < Formula
-  desc "One local endpoint for your AI subscriptions and API keys, by providers.dev"
+  desc "Self-hosted OpenAI-compatible endpoint for your AI API keys, by providers.dev"
   homepage "https://github.com/ngvoicu/provimux"
   version "8.1.8-pmx.1"
   license "MIT"

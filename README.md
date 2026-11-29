@@ -13,23 +13,25 @@
 
 **One key for every AI account.**
 
-A self-hosted AI gateway: one OpenAI-, Claude- and Gemini-compatible endpoint for your API keys and accounts, with the
-prompt cache kept in use and the account behind every answer shown. This tap installs it with Homebrew.
+One self-hosted, OpenAI-compatible endpoint for all your AI API keys, with fallbacks, a prompt cache that keeps being
+read, and the cost of every answer. This tap installs it with Homebrew.
 
-**Provimux**, by [providers.dev](https://providers.dev), is a self-hosted AI gateway for you or your whole team. Your
-subscriptions and API keys behind one endpoint, open to everyone you choose. Pools of models from every provider, with
-the prompt cache kept in use. Run it on your own machine or on a server your team shares, give each person their own
-client key, and point their tools at it. To keep the prompt cache in use, Provimux adds cache markers on OpenRouter,
-keeps each conversation on one upstream, and forwards the longer cache lifetime on OpenAI API keys. It tells you which
-accounts serve each model and which one answered, and its console shows why a route is paused. Provimux is an open-source (MIT) distribution of
-[CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) by router-for-me, tested against each CLIProxyAPI release.
+**Provimux**, by [providers.dev](https://providers.dev), is a self-hosted AI gateway for you or your whole team. Put
+your Anthropic, OpenAI, Gemini, Vertex, xAI and Meta keys, OpenRouter and any OpenAI-compatible service behind one
+endpoint that speaks the OpenAI, Claude and Gemini formats, give each person their own client key, and point their
+tools at it. Several keys can serve one name, tried by priority, so a rate-limited key hands the request to the next.
+To keep the prompt cache in use, Provimux adds cache markers on OpenRouter, keeps each conversation on one upstream,
+and forwards the longer cache lifetime on OpenAI API keys. Every answer says which key answered and which model it
+really received, and the console's Savings page estimates what your keys cost, per model and per person. Provimux is
+an open-source (MIT) distribution of [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) by router-for-me,
+tested against each CLIProxyAPI release.
 
 **[Provimux](https://github.com/ngvoicu/provimux)** · the endpoint &nbsp;·&nbsp; **[provimux-ui](https://github.com/ngvoicu/provimux-ui)** · its
 web console &nbsp;·&nbsp; **[providers.dev](https://providers.dev)**
 
-Provimux adds built-in OpenRouter prompt caching, the longer prompt cache on OpenAI API keys, which account serves
-each model and which one answered, and live model lists, among
-[other features](https://github.com/ngvoicu/provimux/blob/main/.github/README.md#what-provimux-adds).
+Provimux adds built-in OpenRouter prompt caching, the longer prompt cache on OpenAI API keys, which key serves each
+model and which one answered, model lists for API keys that keep themselves up to date, and what each key and each
+person cost, among [other features](https://github.com/ngvoicu/provimux/blob/main/.github/README.md#what-provimux-adds).
 
 ## Install
 
