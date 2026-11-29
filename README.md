@@ -13,16 +13,16 @@
 
 **One key for every AI account.**
 
-One self-hosted, OpenAI-compatible endpoint for all your AI API keys, with fallbacks, a prompt cache that keeps being
-read, and the cost of every answer. This tap installs it with Homebrew.
+One self-hosted, OpenAI-compatible endpoint for your AI API keys, with fallbacks, prompt caching, and cost estimates by
+model and client key. This tap installs it with Homebrew.
 
 **Provimux**, by [providers.dev](https://providers.dev), is a self-hosted AI gateway for you or your whole team. Put
 your Anthropic, OpenAI, Gemini, Vertex, xAI and Meta keys, OpenRouter and any OpenAI-compatible service behind one
 endpoint that speaks the OpenAI, Claude and Gemini formats, give each person their own client key, and point their
 tools at it. Several keys can serve one name, tried by priority, so a rate-limited key hands the request to the next.
 To keep the prompt cache in use, Provimux adds cache markers on OpenRouter, keeps each conversation on one upstream,
-and forwards the longer cache lifetime on OpenAI API keys. Every answer says which key answered and which model it
-really received, and the console's Savings page estimates what your keys cost, per model and per person. Provimux is
+and forwards the longer cache lifetime on OpenAI API keys. Provimux identifies the answering account and, when it can map the
+upstream request, the model it sent; the console's Savings page estimates cost by model and client key. Provimux is
 an open-source (MIT) distribution of [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) by router-for-me,
 tested against each CLIProxyAPI release.
 
@@ -30,8 +30,8 @@ tested against each CLIProxyAPI release.
 web console &nbsp;·&nbsp; **[providers.dev](https://providers.dev)**
 
 Provimux adds built-in OpenRouter prompt caching, the longer prompt cache on OpenAI API keys, which key serves each
-model and which one answered, model lists for API keys that keep themselves up to date, and what each key and each
-person cost, among [other features](https://github.com/ngvoicu/provimux/blob/main/.github/README.md#what-provimux-adds).
+model and which one answered, model lists for API keys that can discover new models on refresh, and cost estimates by model
+and client key, among [other features](https://github.com/ngvoicu/provimux/blob/main/.github/README.md#what-provimux-adds).
 
 ## Install
 
@@ -39,12 +39,18 @@ The formula installs the prebuilt release binary for macOS (Apple silicon, Intel
 
 ```bash
 brew install ngvoicu/tap/provimux
+```
+
+Open `$(brew --prefix)/etc/provimux.conf` and set `management.secret-key` to a secret you choose. Start the service,
+open the console on the same machine, and sign in with that secret.
+
+```bash
 brew services start provimux
 ```
 
-Then open the console, [provimux-ui](https://github.com/ngvoicu/provimux-ui), at
-`http://127.0.0.1:8317/management.html` (on the same machine; from another machine, use the server's address).
-Provimux downloads it by itself.
+The console, [provimux-ui](https://github.com/ngvoicu/provimux-ui), is at `http://127.0.0.1:8317/management.html`
+(on the same machine; from another machine, use the server's address). Provimux downloads it by itself. While
+`management.secret-key` is empty, the management API and the console are off.
 
 To serve a team from one server, with a client key per person, see
 [For a team](https://github.com/ngvoicu/provimux/blob/main/.github/README.md#for-a-team) in Provimux's README.

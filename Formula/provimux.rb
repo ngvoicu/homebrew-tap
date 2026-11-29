@@ -46,6 +46,9 @@ class Provimux < Formula
   def caveats
     <<~EOS
       Config: #{etc}/provimux.conf (created from the example on first install).
+      Before the first start, set management.secret-key in that file to a secret you choose;
+      then start the service, open http://127.0.0.1:8317/management.html on the same machine
+      and sign in with that secret.
       Docs: https://provimux.providers.dev
     EOS
   end
