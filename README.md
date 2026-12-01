@@ -41,22 +41,39 @@ The formula installs the prebuilt release binary for macOS (Apple silicon, Intel
 brew install ngvoicu/tap/provimux
 ```
 
-Open `$(brew --prefix)/etc/provimux.conf` and set `management.secret-key` to a secret you choose. Start the service,
-open the console on the same machine, and sign in with that secret.
+The formula needs Homebrew 6.0.12 or newer. Before the first start, open `$(brew --prefix)/etc/provimux.conf` and set
+two things: `management.secret-key`, a secret you choose for the console, and at least one client key of your own
+under `access.api-keys`, with none of the placeholder keys (`your-api-key-1` to `your-api-key-3`) left. Then start
+the service and check that the gateway accepts your client key:
 
 ```bash
 brew services start provimux
+curl -fsS http://127.0.0.1:8317/v1/models -H "Authorization: Bearer <your client key>"
 ```
 
-The console, [provimux-ui](https://github.com/ngvoicu/provimux-ui), is at `http://127.0.0.1:8317/management.html`
-(on the same machine; from another machine, use the server's address). Provimux downloads it by itself. While
-`management.secret-key` is empty, the management API and the console are off.
+A JSON list (`{"data":[],"object":"list"}` before you add a provider key) means it works. The console,
+[provimux-ui](https://github.com/ngvoicu/provimux-ui), is at `http://127.0.0.1:8317/management.html` (on the same
+machine; from another machine, use the server's address); sign in with your management key. Provimux downloads it by
+itself. While `management.secret-key` is empty, the management API and the console are off. The full steps are in
+[Homebrew](https://github.com/ngvoicu/provimux/blob/main/.github/README.md#homebrew), in Provimux's README.
 
 To serve a team from one server, with a client key per person, see
 [For a team](https://github.com/ngvoicu/provimux/blob/main/.github/README.md#for-a-team) in Provimux's README.
 
-The config is `$(brew --prefix)/etc/provimux.conf`, created from `config.example.yaml` on first install and never
-overwritten. Provimux uses the same config format and auth folder (`~/.cli-proxy-api`) as CLIProxyAPI. To reuse an
+The config is `$(brew --prefix)/etc/provimux.conf`, created from `config.example.yaml` on first install, readable by
+you alone, and never overwritten. It holds your provider keys, client keys and management key. A config from an
+earlier install may be readable by other users of the machine; check and fix it with one command (the line it prints
+starts with `-rw-------`):
+
+```bash
+chmod 600 "$(brew --prefix)/etc/provimux.conf" && ls -l "$(brew --prefix)/etc/provimux.conf"
+```
+
+To upgrade, `brew update && brew upgrade ngvoicu/tap/provimux`, then `brew services restart provimux`: the running
+service keeps the old version until that restart. What an uninstall leaves behind, and how to remove it, is in
+[Uninstall](https://github.com/ngvoicu/provimux/blob/main/.github/README.md#uninstall).
+
+Provimux uses the same config format and auth folder (`~/.cli-proxy-api`) as CLIProxyAPI. To reuse an
 existing Homebrew CLIProxyAPI setup, stop that service and point Provimux at its config:
 
 ```bash
