@@ -61,8 +61,9 @@ class Provimux < Formula
       Config: #{etc}/provimux.conf (created from the example on first install, mode 0600).
       Before the first start, set two things in that file:
         management.secret-key  a secret you choose, to sign in to the console;
-        access.api-keys        at least one client key of your own, with none of the
-                               placeholder keys (your-api-key-1 to -3) left.
+        access.api-keys        at least one client key of your own (empty by default,
+                               so requests return 401 until set; remove any
+                               your-api-key-1 to -3 placeholders in older configs).
       Then start the service and check that your client key works:
         brew services start provimux
         curl -fsS http://127.0.0.1:8317/v1/models -H "Authorization: Bearer <your client key>"
@@ -75,6 +76,7 @@ class Provimux < Formula
 
   service do
     run [opt_bin/"provimux", "--config", etc/"provimux.conf"]
+    working_dir var
     keep_alive true
     # On a stop or restart Provimux waits for the answers in flight (server.restart-drain-seconds,
     # 25 seconds by default, 30 at most: the gateway gives its whole stop 30 seconds); launchd and

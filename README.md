@@ -43,7 +43,8 @@ brew install ngvoicu/tap/provimux
 
 The formula needs Homebrew 6.0.12 or newer. Before the first start, open `$(brew --prefix)/etc/provimux.conf` and set
 two things: `management.secret-key`, a secret you choose for the console, and at least one client key of your own
-under `access.api-keys`, with none of the placeholder keys (`your-api-key-1` to `your-api-key-3`) left. Then start
+under `access.api-keys` (`[]` on fresh installs, so API requests return `401` until set; remove any placeholder keys
+`your-api-key-1` to `your-api-key-3` from older configs). Then start
 the service and check that the gateway accepts your client key:
 
 ```bash
@@ -82,6 +83,10 @@ ln -sf "$(brew --prefix)/etc/cliproxyapi.conf" "$(brew --prefix)/etc/provimux.co
 brew services start provimux
 ```
 
+Note that `ln -sf` overwrites an existing edited `provimux.conf`, and if `cliproxyapi.conf` leaves `access.api-keys`
+empty, Provimux returns `401` until you add a client key (or set `server.host: "127.0.0.1"` with
+`access.allow-unauthenticated: true`).
+
 Provimux releases follow CLIProxyAPI automatically; see
 [Versions and releases](https://github.com/ngvoicu/provimux/blob/main/.github/README.md#versions-and-releases).
 
@@ -95,4 +100,4 @@ first reply within a stated number of business days: a reply, not a promised fix
 maintainer, and we say so: announced holidays pause the clock, there is no 24/7 and no uptime promise for a service
 you host yourself, and the code stays MIT, so you can always fork it.
 
-A GitHub **Sponsor** button for providers.dev's own GitHub Sponsors will come later.
+This project's GitHub **Sponsor** button goes to [the owner's GitHub Sponsors](https://github.com/sponsors/ngvoicu).
