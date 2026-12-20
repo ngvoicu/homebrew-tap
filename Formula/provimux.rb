@@ -1,7 +1,7 @@
 class Provimux < Formula
   desc "Self-hosted OpenAI-compatible endpoint for your AI API keys, by providers.dev"
   homepage "https://github.com/ngvoicu/provimux"
-  version "8.1.25-pmx.3"
+  version "8.1.25-pmx.4"
   license "MIT"
 
   livecheck do
@@ -12,23 +12,23 @@ class Provimux < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/ngvoicu/provimux/releases/download/v8.1.25-pmx.3/provimux_8.1.25-pmx.3_darwin_aarch64.tar.gz"
-      sha256 "fb9eb623531312eabaecdf18f746cf81247445b7ab5ddf47681607d526580692"
+      url "https://github.com/ngvoicu/provimux/releases/download/v8.1.25-pmx.4/provimux_8.1.25-pmx.4_darwin_aarch64.tar.gz"
+      sha256 "b185d264dd7afd37a44f5fcbbc8394c8d429b004e82fc43573bbd32e932bac30"
     end
     on_intel do
-      url "https://github.com/ngvoicu/provimux/releases/download/v8.1.25-pmx.3/provimux_8.1.25-pmx.3_darwin_amd64.tar.gz"
-      sha256 "a8d138f93eefcf913159bffa462a50d772753e911f2577f22699734e8a76b8a4"
+      url "https://github.com/ngvoicu/provimux/releases/download/v8.1.25-pmx.4/provimux_8.1.25-pmx.4_darwin_amd64.tar.gz"
+      sha256 "c57822f1f9fb725570801405d8ee4c08de8cfbc7fdc406bae5037508f72ef5ce"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/ngvoicu/provimux/releases/download/v8.1.25-pmx.3/provimux_8.1.25-pmx.3_linux_aarch64.tar.gz"
-      sha256 "ff5cd0452f5c8fed17d94ca2a02393b55c1844dd02e6ad6e2d73ac609aa797b3"
+      url "https://github.com/ngvoicu/provimux/releases/download/v8.1.25-pmx.4/provimux_8.1.25-pmx.4_linux_aarch64.tar.gz"
+      sha256 "c649b905a9c69e4444d80d0220b8d7cb12f0ef640ed49307a5ec71af74a34b9d"
     end
     on_intel do
-      url "https://github.com/ngvoicu/provimux/releases/download/v8.1.25-pmx.3/provimux_8.1.25-pmx.3_linux_amd64.tar.gz"
-      sha256 "19d5f44c14846f958833ffef7f6ff1a9b69cc53d1831a2e8fa66aafe104141c5"
+      url "https://github.com/ngvoicu/provimux/releases/download/v8.1.25-pmx.4/provimux_8.1.25-pmx.4_linux_amd64.tar.gz"
+      sha256 "e7798238def5900bab20e037a55824ec79868fd6cf050e39e14efa41850c11d6"
     end
   end
 
