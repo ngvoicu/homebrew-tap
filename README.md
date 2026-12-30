@@ -87,7 +87,7 @@ Note that `ln -sf` overwrites an existing edited `provimux.conf`, and if `clipro
 empty, Provimux returns `401` until you add a client key (or set `server.host: "127.0.0.1"` with
 `access.allow-unauthenticated: true`).
 
-Provimux releases follow CLIProxyAPI automatically; see
+Provimux releases track CLIProxyAPI and are published after verification; see
 [Versions and releases](https://github.com/ngvoicu/provimux/blob/main/.github/README.md#versions-and-releases).
 
 ## Support
